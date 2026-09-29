@@ -9,6 +9,6 @@ import java.util.Optional;
 @Repository
 public interface PlantRepository extends JpaRepository<Plant, Long> {
 
-    Optional<Plant> findByCommonName(String commonName);
+    Optional<Plant> findByName(String name);
 
 }

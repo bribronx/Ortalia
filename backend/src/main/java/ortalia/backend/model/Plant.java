@@ -1,4 +1,5 @@
 package ortalia.backend.model;
+
 import java.time.LocalDate;
 import org.hibernate.annotations.Type;
 import io.hypersistence.utils.hibernate.type.range.Range;
@@ -50,12 +51,12 @@ public class Plant {
     private String pestControlMethods;
 
     @Type(PostgreSQLRangeType.class)
-    @Column(columnDefinition = "int4range", nullable = false)
-    private Range<Integer> temperatureRequirements;
+    @Column(columnDefinition = "numrange", nullable = false)
+    private Range<Double> temperatureRequirements;
 
     @Type(PostgreSQLRangeType.class)
-    @Column(columnDefinition = "int4range", nullable = false)
-    private Range<Integer> humidityRequirements;
+    @Column(columnDefinition = "numrange", nullable = false)
+    private Range<Double> humidityRequirements;
 
     @Type(PostgreSQLRangeType.class)
     @Column(columnDefinition = "daterange", nullable = false)
@@ -66,15 +67,14 @@ public class Plant {
     private Range<LocalDate> fruitPeriod;
 
     @Type(PostgreSQLRangeType.class)
-    @Column(columnDefinition = "int4range", nullable = false)
-    private Range<Integer> height;
+    @Column(columnDefinition = "numrange", nullable = false)
+    private Range<Double> height;
 
     @Type(PostgreSQLRangeType.class)
-    @Column(columnDefinition = "int4range", nullable = false)
-    private Range<Integer> width;
+    @Column(columnDefinition = "numrange", nullable = false)
+    private Range<Double> width;
 
     @Column(nullable = false)
     private String color;
 
-    
 }
