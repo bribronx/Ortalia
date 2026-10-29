@@ -99,7 +99,7 @@ export default function Register() {
                                         <Form.Label column={true}>Password</Form.Label>
                                         <Form.Control
                                             type="password"
-                                            placeholder="Password"
+                                            placeholder="••••••••"
                                             value={formData.password}
                                             onChange={handleChange}
                                             name="password"
@@ -107,7 +107,7 @@ export default function Register() {
                                         />
                                     </Form.Group>
 
-                                    <Button variant="outline-success" type="submit" className="w-100 py-2 mb-3" disabled={loading}>
+                                    <Button variant="outline-success" type="submit" className="w-100 rounded-pill py-2 mb-3" disabled={loading}>
                                         {loading ? (
                                             <>
                                                 <Spinner animation="border" size="sm" className="me-2" />
