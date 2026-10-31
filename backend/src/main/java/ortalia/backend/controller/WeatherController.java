@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import ortalia.backend.dto.GeocodingResponse.CityResult;
 import ortalia.backend.dto.WeatherApiResponse;
 import ortalia.backend.service.WeatherService;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/api/weather")
@@ -36,8 +37,8 @@ public class WeatherController {
     }
 
     //Endpoint diretto per ottenere le previsioni specificando solo il nome della città
-    @GetMapping("/forecast/city")
-    public WeatherApiResponse getForecastByCity(@RequestParam String city) {
+    @GetMapping("/forecast/{city}")
+    public WeatherApiResponse getForecastByCity(@PathVariable String city) {
         return weatherService.getForecastByCity(city);
     }
 }
