@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Card, Spinner, Alert } from "react-bootstrap";
+import {Card, Spinner, Alert, Col, Row, Container, Stack} from "react-bootstrap";
 import { Sun, CloudRain, CloudSnow, Cloud } from "lucide-react";
 import { getForecast, getForecastByCity } from "../api/MeteoApi.js";
 
@@ -63,16 +63,23 @@ export default function MeteoWidget({ city }) {
     const Icon = weather ? pickIcon(weather) : null;
 
     return (
-        <Card className="h-100 p-3">
-            <Card.Body className="d-flex flex-column align-items-center justify-content-center text-center">
+        <Card className="p-3 border-0 flex-fill">
+            <Card.Body
+                className="d-flex flex-column text-center justify-content-center align-items-center bg-light rounded-5 p-4"
+                style={{ maxWidth: "300px" }}
+            >
                 {loading && <Spinner animation="border" />}
                 {error && !loading && <Alert variant="warning" className="w-100 mb-0">{error}</Alert>}
                 {weather && !loading && !error && (
                     <>
-                        <Icon size={64} />
-                        <h2 className="mt-2 mb-0">{weather.max}°</h2>
-                        <div className="text-muted">min {weather.min}°</div>
-                        <div className="fw-semibold mt-2">{weather.label}</div>
+                        <div className="d-flex justify-content-center align-items-center gap-3">
+                            <Icon size={64} />
+                            <Stack gap={0} className="w-auto">
+                                <div className="display-5 lh-1">{weather.max}°</div>
+                                <div className="display-5 lh-1 text-muted">{weather.min}°</div>
+                            </Stack>
+                        </div>
+                        <div className="fw-semibold mt-3">{weather.label}</div>
                         <div className="text-muted small">Pioggia {Math.round(weather.prob)}%</div>
                     </>
                 )}
