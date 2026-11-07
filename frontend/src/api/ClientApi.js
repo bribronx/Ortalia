@@ -9,6 +9,7 @@ export async function request(endpoint, options = {}) {
             'Content-Type': 'application/json',
             ...headers,
         },
+        credentials: 'include',
     };
 
     if (body) {
@@ -29,5 +30,6 @@ export async function request(endpoint, options = {}) {
         }
         throw new Error(errorMessage);
     }
+    if (response.status === 204) return null;
     return response.json();
 }

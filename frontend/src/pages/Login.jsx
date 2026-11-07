@@ -3,6 +3,7 @@ import {login} from '../api/AuthApi';
 import {useState} from "react";
 import {useNavigate, NavLink} from "react-router";
 import {Button, Card, Col, Container, Form, Row, Alert, Spinner} from "react-bootstrap";
+import {useAuth} from "../context/AuthContext.jsx";
 
 export default function Login() {
     const navigate = useNavigate();
@@ -14,6 +15,7 @@ export default function Login() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(false);
+    const { setUser } = useAuth();
 
     const handleChange = (e) => {
         const { name, value } = e.target
@@ -27,6 +29,7 @@ export default function Login() {
         try {
             setLoading(true);
             const response = await login(formData.email, formData.password);
+            setUser(response);
             setSuccess(true);
             setTimeout(() => {
                 navigate('/home');

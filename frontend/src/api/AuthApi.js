@@ -13,3 +13,13 @@ export async function register(username, email, password) {
         body: { username, email, password }
     });
 }
+
+export async function logout() {
+    return request('/user/logout', {
+        method: 'POST'
+    });
+}
+
+export async function me() {
+    return request('/user/me');
+}
