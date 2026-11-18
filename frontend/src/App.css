@@ -1,3 +1,13 @@
 .background-gradient {
     background: linear-gradient(180deg, rgba(94, 243, 96, 0.5) 0%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0) 100%);
 }
+
+.hover-icon-black .user-svg {
+    color: #000;
+    transition: color 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+.hover-icon-black:hover .user-svg {
+    color: white;
+}

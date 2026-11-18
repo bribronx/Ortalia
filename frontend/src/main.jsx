@@ -2,13 +2,14 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { createBrowserRouter } from "react-router";
-import { RouterProvider } from "react-router/dom";
+import { createBrowserRouter, RouterProvider } from "react-router";
 import LandingPage from './pages/LandingPage.jsx'
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Home from "./pages/Home.jsx";
+import Plants from "./pages/Plants.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import AppLayout from "./components/AppLayout.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 
 const router = createBrowserRouter([
@@ -21,6 +22,10 @@ const router = createBrowserRouter([
         element: <Register />,
     },
     {
+        path: "/registrati",
+        element: <Register />,
+    },
+    {
         path: "/login",
         element: <Login />,
     },
@@ -28,8 +33,21 @@ const router = createBrowserRouter([
         element: <ProtectedRoute />,
         children: [
             {
-                path: "/home",
-                element: <Home />,
+                element: <AppLayout />,
+                children: [
+                    {
+                        path: "/home",
+                        element: <Home />,
+                    },
+                    {
+                        path: "/piante",
+                        element: <Plants />,
+                    },
+                    {
+                        path: "/my-plants",
+                        element: <Plants />,
+                    },
+                ],
             },
         ],
     },
