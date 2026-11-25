@@ -8,7 +8,7 @@ INSERT INTO plants (
     name, scientific_name, family, description, habitat,
     default_watering_interval_days, soil_type, sowing_period, sunlight_requirements,
     fertilizer_requirements, pest_control_methods, temperature_requirements,
-    humidity_requirements, flowering_period, fruit_period, height, width, color
+    humidity_requirements, flowering_period, fruit_period, height, width, color, image_url
 ) VALUES
 (
     'Pomodoro',
@@ -28,11 +28,12 @@ INSERT INTO plants (
     '[2025-07-01, 2025-10-31]',
     '[120, 200]',
     '[40, 60]',
-    'Rosso intenso a maturazione (frutti), verde (foglie)'
+    'Rosso intenso a maturazione (frutti), verde (foglie)',
+    'https://upload.wikimedia.org/wikipedia/commons/8/89/Tomato_je.jpg'
 ),
 (
     'Zucchine',
-    'Cucurbita pepo',
+    'Cucurbita pepo var. cylindrica',
     'Cucurbitaceae',
     'Ortaggio estivo amatissimo e molto produttivo, coltivato per i frutti cilindrici teneri e i gustosi fiori commestibili.',
     'Orti familiari e pieno campo in zone calde e soleggiate.',
@@ -48,7 +49,8 @@ INSERT INTO plants (
     '[2025-06-01, 2025-10-31]',
     '[50, 80]',
     '[80, 120]',
-    'Verde brillante o striato (frutti), giallo dorato (fiori)'
+    'Verde brillante o striato (frutti), giallo dorato (fiori)',
+    'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/2016-08-28_Zucchini.jpg/250px-2016-08-28_Zucchini.jpg?utm_source=it.wikipedia.org&utm_campaign=parser&utm_content=thumbnail'
 ),
 (
     'Melanzana',
@@ -68,7 +70,8 @@ INSERT INTO plants (
     '[2025-07-01, 2025-10-31]',
     '[70, 120]',
     '[50, 70]',
-    'Viola scuro brillante (frutti), lilla (fiori)'
+    'Viola scuro brillante (frutti), lilla (fiori)',
+    'https://upload.wikimedia.org/wikipedia/commons/7/76/Solanum_melongena_24_08_2012_%281%29.JPG'
 ),
 (
     'Peperoni',
@@ -88,7 +91,8 @@ INSERT INTO plants (
     '[2025-07-01, 2025-11-15]',
     '[60, 100]',
     '[40, 60]',
-    'Giallo, rosso o verde a maturazione (frutti), bianco (fiori)'
+    'Giallo, rosso o verde a maturazione (frutti), bianco (fiori)',
+    'https://upload.wikimedia.org/wikipedia/commons/8/85/Green-Yellow-Red-Pepper-2009.jpg'
 ),
 (
     'Fagiolini',
@@ -108,7 +112,8 @@ INSERT INTO plants (
     '[2025-06-15, 2025-09-30]',
     '[40, 60]',
     '[30, 45]',
-    'Verde smeraldo brillante (baccelli), bianco-rosato (fiori)'
+    'Verde smeraldo brillante (baccelli), bianco-rosato (fiori)',
+    'https://upload.wikimedia.org/wikipedia/commons/a/a0/Heaps_of_beans.jpg'
 ),
 (
     'Fagioli',
@@ -128,7 +133,8 @@ INSERT INTO plants (
     '[2025-07-15, 2025-10-15]',
     '[150, 220]',
     '[40, 60]',
-    'Baccello striato rosso-beige o verde chiaro (frutti), crema/viola (fiori)'
+    'Baccello striato rosso-beige o verde chiaro (frutti), crema/viola (fiori)',
+    'https://upload.wikimedia.org/wikipedia/commons/c/ca/Snijboon_peulen_Phaseolus_vulgaris.jpg'
 ),
 (
     'Piselli',
@@ -148,7 +154,8 @@ INSERT INTO plants (
     '[2025-05-01, 2025-06-30]',
     '[60, 150]',
     '[30, 50]',
-    'Verde brillante (baccelli e semi), bianco o violaceo (fiori)'
+    'Verde brillante (baccelli e semi), bianco o violaceo (fiori)',
+    'https://upload.wikimedia.org/wikipedia/commons/b/bc/Doperwt_rijserwt_peulen_Pisum_sativum.jpg'
 ),
 (
     'Patate',
@@ -168,7 +175,8 @@ INSERT INTO plants (
     '[2025-07-01, 2025-09-30]',
     '[50, 80]',
     '[40, 60]',
-    'Verde vivo (fogliame), bianco o lilla (fiori), buccia gialla o rossa (tuberi)'
+    'Verde vivo (fogliame), bianco o lilla (fiori), buccia gialla o rossa (tuberi)',
+    'https://upload.wikimedia.org/wikipedia/commons/a/ab/Patates.jpg'
 ),
 (
     'Insalata',
@@ -188,7 +196,8 @@ INSERT INTO plants (
     '[2025-04-01, 2025-11-30]',
     '[20, 35]',
     '[25, 35]',
-    'Verde chiaro, verde smeraldo o con sfumature rossastre'
+    'Verde chiaro, verde smeraldo o con sfumature rossastre',
+    'https://upload.wikimedia.org/wikipedia/commons/d/da/Iceberg_lettuce_in_SB.jpg'
 ),
 (
     'Scarola',
@@ -208,7 +217,8 @@ INSERT INTO plants (
     '[2025-09-15, 2025-12-15]',
     '[25, 40]',
     '[30, 45]',
-    'Verde chiaro all''esterno con cuore giallo paglierino imbiancato'
+    'Verde chiaro all''esterno con cuore giallo paglierino imbiancato',
+    'https://upload.wikimedia.org/wikipedia/commons/5/5d/Cichorium_endivia_J2.JPG'
 ),
 (
     'Basilico',
@@ -228,7 +238,8 @@ INSERT INTO plants (
     '[2025-05-01, 2025-10-31]',
     '[30, 50]',
     '[25, 35]',
-    'Verde brillante'
+    'Verde brillante',
+    'https://upload.wikimedia.org/wikipedia/commons/9/97/Ocimum_basilicum_8zz.jpg'
 ),
 (
     'Prezzemolo',
@@ -248,7 +259,8 @@ INSERT INTO plants (
     '[2025-04-01, 2025-10-31]',
     '[25, 45]',
     '[20, 30]',
-    'Verde brillante'
+    'Verde brillante',
+    'https://upload.wikimedia.org/wikipedia/commons/e/e4/Petroselinum.jpg'
 ),
 (
     'Salvia',
@@ -268,7 +280,8 @@ INSERT INTO plants (
     '[2025-01-01, 2025-12-31]',
     '[40, 70]',
     '[50, 80]',
-    'Grigio-verde (foglie), violetto o blu (fiori)'
+    'Grigio-verde (foglie), violetto o blu (fiori)',
+    'https://upload.wikimedia.org/wikipedia/commons/7/7f/%28MHNT%29_Salvia_officinalis_flowers.jpg'
 ),
 (
     'Finocchi',
@@ -288,7 +301,8 @@ INSERT INTO plants (
     '[2025-10-01, 2025-12-31]',
     '[50, 80]',
     '[30, 45]',
-    'Bianco o verde chiarissimo (grumolo), verde piumoso (fogliame)'
+    'Bianco o verde chiarissimo (grumolo), verde piumoso (fogliame)',
+    'https://upload.wikimedia.org/wikipedia/commons/d/d5/Foeniculum_vulgare04.jpg'
 ),
 (
     'Radicchio',
@@ -308,7 +322,8 @@ INSERT INTO plants (
     '[2025-09-15, 2025-12-31]',
     '[25, 40]',
     '[25, 35]',
-    'Rosso rubino intenso con nervature bianco candido (foglie)'
+    'Rosso rubino intenso con nervature bianco candido (foglie)',
+    'https://upload.wikimedia.org/wikipedia/commons/e/e8/RadicchioNL.jpg'
 ),
 (
     'Fave',
@@ -328,7 +343,8 @@ INSERT INTO plants (
     '[2025-04-15, 2025-06-30]',
     '[70, 140]',
     '[30, 50]',
-    'Verde brillante (baccelli e semi), bianco con macchia nera (fiori)'
+    'Verde brillante (baccelli e semi), bianco con macchia nera (fiori)',
+    'https://upload.wikimedia.org/wikipedia/commons/b/bb/Vicia_faba_02.jpg?utm_source=species.wikimedia.org&utm_campaign=index&utm_content=original'
 ),
 (
     'Broccoli',
@@ -348,7 +364,8 @@ INSERT INTO plants (
     '[2025-10-15, 2025-12-31]',
     '[60, 90]',
     '[50, 70]',
-    'Verde bosco o verde-bluastro (infiorescenze e foglie)'
+    'Verde bosco o verde-bluastro (infiorescenze e foglie)',
+    'https://upload.wikimedia.org/wikipedia/commons/0/03/Broccoli_and_cross_section_edit.jpg'
 ),
 (
     'Cavoli',
@@ -368,7 +385,8 @@ INSERT INTO plants (
     '[2025-09-15, 2025-12-31]',
     '[40, 60]',
     '[45, 65]',
-    'Verde chiaro, verde scuro o rosso-violaceo (teste fogliari)'
+    'Verde chiaro, verde scuro o rosso-violaceo (teste fogliari)',
+    'https://upload.wikimedia.org/wikipedia/commons/6/6f/Cabbage_and_cross_section_on_white.jpg'
 ),
 (
     'Friarielli',
@@ -388,7 +406,8 @@ INSERT INTO plants (
     '[2025-10-15, 2025-12-31]',
     '[40, 70]',
     '[30, 50]',
-    'Verde intenso delle foglie e dei germogli floreali'
+    'Verde intenso delle foglie e dei germogli floreali',
+    'https://upload.wikimedia.org/wikipedia/commons/4/46/Cima_di_rapa.jpg'
 ),
 (
     'Aglio',
@@ -408,7 +427,8 @@ INSERT INTO plants (
     '[2025-06-01, 2025-07-31]',
     '[35, 65]',
     '[10, 20]',
-    'Verde glauco (foglie), bianco/rosso violaceo (tuniche del bulbo)'
+    'Verde glauco (foglie), bianco/rosso violaceo (tuniche del bulbo)',
+    'https://upload.wikimedia.org/wikipedia/commons/d/d0/Allium_sativum_garden.jpg'
 ),
 (
     'Cipolla',
@@ -428,7 +448,8 @@ INSERT INTO plants (
     '[2025-06-01, 2025-08-31]',
     '[40, 60]',
     '[15, 25]',
-    'Verde (foglie tubolari), rosso/dorato/bianco (bulbi)'
+    'Verde (foglie tubolari), rosso/dorato/bianco (bulbi)',
+    'https://upload.wikimedia.org/wikipedia/commons/a/a2/Mixed_onions.jpg'
 ),
 (
     'Rosmarino',
@@ -448,5 +469,6 @@ INSERT INTO plants (
     '[2025-01-01, 2025-12-31]',
     '[50, 150]',
     '[60, 120]',
-    'Verde scuro (foglie), azzurro-lilla (fiori)'
+    'Verde scuro (foglie), azzurro-lilla (fiori)',
+    'https://upload.wikimedia.org/wikipedia/commons/a/a3/Rosemary_in_bloom.JPG'
 );

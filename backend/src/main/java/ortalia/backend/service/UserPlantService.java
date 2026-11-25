@@ -5,7 +5,6 @@ import ortalia.backend.model.UserPlant;
 import ortalia.backend.repository.UserPlantRepository;
 
 import java.time.LocalDate;
-import java.util.Optional;
 
 @Service
 public class UserPlantService {

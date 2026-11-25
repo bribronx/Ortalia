@@ -2,6 +2,7 @@ package ortalia.backend.service;
 
 import ortalia.backend.model.Plant;
 import ortalia.backend.repository.PlantRepository;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
@@ -22,6 +23,10 @@ public class PlantService {
     public Plant getPlantByName(String commonName) {
         return plantRepository.findByName(commonName)
                 .orElseThrow(() -> new RuntimeException("Plant not found"));
+    }
+
+    public List<Plant> getAllPlants() {
+        return plantRepository.findAll();
     }
 
 

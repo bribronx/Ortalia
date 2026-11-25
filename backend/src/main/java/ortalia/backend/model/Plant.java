@@ -77,4 +77,7 @@ public class Plant {
     @Column(nullable = false)
     private String color;
 
+    @Column(length = 1000)
+    private String imageUrl;
+
 }

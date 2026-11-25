@@ -8,6 +8,7 @@ import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Home from "./pages/Home.jsx";
 import Plants from "./pages/Plants.jsx";
+import PlantsDetail from "./pages/PlantsDetail.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AppLayout from "./components/AppLayout.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
@@ -47,6 +48,10 @@ const router = createBrowserRouter([
                         path: "/my-plants",
                         element: <Plants />,
                     },
+                    {
+                        path: "/plants/:id",
+                        element: <PlantsDetail />,
+                    }
                 ],
             },
         ],

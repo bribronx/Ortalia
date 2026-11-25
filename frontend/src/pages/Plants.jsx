@@ -1,7 +1,34 @@
 import { Container, Row, Col, Card } from "react-bootstrap";
 import { Sprout } from "lucide-react";
+import { useEffect, useState } from "react";
+import { getAllPlants } from "../api/PlantApi.js";
+import PlantCard from "../components/PlantCard.jsx";
 
 export default function Plants() {
+    const [plants, setPlants] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        async function fetchPlants() {
+            try {
+                const response = await getAllPlants();
+                if (Array.isArray(response)) {
+                    setPlants(response);
+                } else {
+                    setPlants([]);
+                }
+            } catch (err) {
+                console.error("Errore durante il recupero delle piante:", err);
+                setError(err.message || "Errore durante il recupero delle piante.");
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        fetchPlants();
+    }, []);
+
     return (
         <Container className="py-4">
             <Row className="mb-4">
@@ -13,12 +40,24 @@ export default function Plants() {
                     <p className="text-muted">Esplora e gestisci le tue piante coltivate nell'orto.</p>
                 </Col>
             </Row>
-            <Card className="shadow-sm border-0 rounded-4">
-                <Card.Body className="p-4 text-center text-muted">
-                    <Sprout size={48} className="text-success mb-3 opacity-50" />
 
-                </Card.Body>
-            </Card>
+            {loading ? (
+                <p className="text-muted">Caricamento piante in corso...</p>
+            ) : error ? (
+                <div className="alert alert-danger">{error}</div>
+            ) : plants.length > 0 ? (
+                <Row xs={1} md={2} lg={3} className="g-4">
+                    {plants.map((plant) => (
+                        <Col key={plant.id}>
+                            <PlantCard
+                                plant={plant}
+                            />
+                        </Col>
+                    ))}
+                </Row>
+            ) : (
+                <p className="text-muted">Non ci sono piante da mostrare.</p>
+            )}
         </Container>
     );
 }
