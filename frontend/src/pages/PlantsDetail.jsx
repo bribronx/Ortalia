@@ -1,8 +1,9 @@
 import { useParams, useNavigate } from "react-router";
 import { useState, useEffect } from "react";
 import { getPlantById } from "../api/PlantApi.js";
-import { Card, Container, Image, Button, Spinner, Row, Col, Alert, Badge } from "react-bootstrap";
-import { ArrowLeft, Leaf, Droplets, LineDotTopVertical, Thermometer, Sunset, Ruler, Box } from "lucide-react";
+import { Card, Container, Image, Button, Spinner, Row, Col, Alert, Badge, CardBody } from "react-bootstrap";
+import { ArrowLeft, Leaf, Droplets, LineDotTopVertical, Thermometer, Sunset, Ruler, Box, CalendarDays, Flower2, Apple } from "lucide-react";
+import WaveDivider from "../components/WaveDivider.jsx";
 
 export default function PlantsDetail() {
     const { id } = useParams();
@@ -42,136 +43,223 @@ export default function PlantsDetail() {
                     <ArrowLeft size={18} />
                     Torna indietro
                 </Button>
+            </Container>
 
-                {loading && (
-                    <>
-                        <Spinner animation="border" variant="primary" className="mb-4 mx-auto" />
-                        <p className="text-muted text-center">Caricamento pianta...</p>
-                    </>
-                )}
+            {loading && (
+                <>
+                    <Spinner animation="border" variant="primary" className="mb-4 mx-auto" />
+                    <p className="text-muted text-center">Caricamento pianta...</p>
+                </>
+            )}
 
-                {error && (
-                    <Alert variant="danger" className="mb-4 shadow-sm">
-                        <strong>Errore:</strong> {error}
-                    </Alert>
-                )}
+            {error && (
+                <Alert variant="danger" className="mb-4 shadow-sm">
+                    <strong>Errore:</strong> {error}
+                </Alert>
+            )}
 
-                {!loading && !error && plant && (
-                    <>
-                        <Card className="shadow-lg border-0 rounded-3 mb-4 overflow-hidden">
+            {!loading && !error && plant && (
+                <>
+                    <Container>
+                        <Card className="shadow-lg border-0 rounded-3 mb-4 overflow-hidden h-100">
                             <Row className="g-0">
                                 <Col md={5}>
                                     <Image
                                         src={plant?.imageUrl || "https://via.placeholder.com/400x300?text=No+Image"}
                                         fluid
-                                        rounded
-                                        className="h-100"
-                                        style={{ height: '400px', objectFit: 'cover' }}
+                                        className="w-100 h-100"
+                                        style={{ minHeight: '320px', maxHeight: '420px', objectFit: 'cover' }}
                                     />
                                 </Col>
-                                <Col md={7}>
-                                    <div className="p-4">
-                                        <div className="d-flex justify-content-between align-items-start mb-3">
-                                            <div>
-                                                <h2 className="fw-bold text-success display-6">{plant?.name}</h2>
-                                                <h5 className="text-muted fst-italic mb-1">{plant?.scientificName}</h5>
-                                                {plant?.family && (
-                                                    <p className="text-muted mb-2">
-                                                        <span className="me-2">Famiglia: {plant?.family}</span> 
-                                                    </p>
-                                                )}
-                                            </div>
-                                        </div>
-
+                                <Col md={7} className="d-flex align-items-center">
+                                    <div className="p-4 p-lg-5 w-100">
                                         <div className="mb-3">
-                                            <p className="text-secondary mb-2 small text-uppercase fw-bold letter-spacing-1">Descrizione</p>
-                                            <p className="lead">{plant?.description || "Nessuna descrizione disponibile."}</p>
+                                            <h2 className="fw-bold text-success display-6 mb-1">{plant?.name}</h2>
+                                            <h5 className="text-muted fst-italic mb-3">{plant?.scientificName}</h5>
+                                            {plant?.family && (
+                                                <div className="d-flex align-items-center gap-2 mb-2">
+                                                    <span className="text-muted small fw-semibold">Famiglia:</span>
+                                                    <Badge bg="success" pill className="px-3 py-2">
+                                                        {plant.family}
+                                                    </Badge>
+                                                </div>
+                                            )}
                                         </div>
 
-                                        <Row className="mb-3">
-                                            <Col md={6}>
-                                                <Badge bg="info" variant="outline" className="py-2 px-3 mb-2">
-                                                    {plant?.family || "Non classificata"}
-                                                </Badge>
-                                            </Col>
-                                            <Col md={6}>
-                                                <span className="text-muted small">
-                                                    <LineDotTopVertical className="text-success"/> <strong>Habitat:</strong> {plant?.habitat || "Non disponibile"}
-                                                </span>
-                                            </Col>
-                                        </Row>
+                                        <div className="mb-4">
+                                            <p className="text-secondary mb-1 small text-uppercase fw-bold">Descrizione</p>
+                                            <p className="lead fs-6 text-body-secondary mb-0">{plant?.description || "Nessuna descrizione disponibile."}</p>
+                                        </div>
+
+                                        <div className="pt-3 border-top">
+                                            <span className="text-muted small d-inline-flex align-items-center gap-2">
+                                                <LineDotTopVertical size={18} className="text-success" />
+                                                <strong>Habitat:</strong> {plant?.habitat || "Non disponibile"}
+                                            </span>
+                                        </div>
                                     </div>
                                 </Col>
                             </Row>
                         </Card>
+                    </Container>
 
+                    <Container className="mt-5 mb-5">
+                        <h3 className="fw-bold text-success mb-4 d-flex align-items-center gap-2">
+                            <Leaf size={26} />
+                            Esigenze della pianta
+                        </h3>
 
-                        <Container className="mb-4">
-                            <h3 className="fw-bold text-success mb-4 display-6">
-                                <Leaf size={28} className="me-2" />
-                                Proprietà della Pianta
-                            </h3>
+                        <Row xs={1} sm={2} lg={4} className="g-4">
+                            <Col>
+                                <Card className="h-100 border-0 shadow-sm rounded-3">
+                                    <Card.Body className="p-4 text-center d-flex flex-column align-items-center justify-content-center">
+                                        <div className="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle p-3 mb-3">
+                                            <Thermometer size={28} className="text-success" />
+                                        </div>
+                                        <h5 className="fw-bold mb-2">Temperatura</h5>
+                                        <p className="text-muted small mb-0">{`Tra ${plant?.temperatureRequirements?.lowerEndpoint || 15} e ${plant?.temperatureRequirements?.upperEndpoint || 30} °C`}</p>
+                                    </Card.Body>
+                                </Card>
+                            </Col>
+                            <Col>
+                                <Card className="h-100 border-0 shadow-sm rounded-3">
+                                    <Card.Body className="p-4 text-center d-flex flex-column align-items-center justify-content-center">
+                                        <div className="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle p-3 mb-3">
+                                            <Box size={28} className="text-success" />
+                                        </div>
+                                        <h5 className="fw-bold mb-2">Terreno</h5>
+                                        <p className="text-muted small mb-0">{plant?.soilType || "Non specificato"}</p>
+                                    </Card.Body>
+                                </Card>
+                            </Col>
+                            <Col>
+                                <Card className="h-100 border-0 shadow-sm rounded-3">
+                                    <Card.Body className="p-4 text-center d-flex flex-column align-items-center justify-content-center">
+                                        <div className="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle p-3 mb-3">
+                                            <Sunset size={28} className="text-success" />
+                                        </div>
+                                        <h5 className="fw-bold mb-2">Luce</h5>
+                                        <p className="text-muted small mb-0">{plant?.sunlightRequirements || "Non specificato"}</p>
+                                    </Card.Body>
+                                </Card>
+                            </Col>
+                            <Col>
+                                <Card className="h-100 border-0 shadow-sm rounded-3">
+                                    <Card.Body className="p-4 text-center d-flex flex-column align-items-center justify-content-center">
+                                        <div className="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle p-3 mb-3">
+                                            <Ruler size={28} className="text-success" />
+                                        </div>
+                                        <h5 className="fw-bold mb-2">Altezza</h5>
+                                        <p className="text-muted small mb-0">{plant?.height?.lowerEndpoint ? `${plant?.height.lowerEndpoint} - ${plant?.height.upperEndpoint} cm` : "Non disponibile"}</p>
+                                    </Card.Body>
+                                </Card>
+                            </Col>
+                        </Row>
+                    </Container>
 
-                            <Row xs={1} md={2} lg={3} xl={2} className="g-4">
-                                <Col>
-                                    <Card className="d-flex border-0 shadow-sm hover-shadow transition">
-                                        <Card.Body className="p-4 text-center">
-                                            <Droplets size={32} className="text-success mb-3" />
-                                            <h5 className="fw-bold mb-2">Irrigazione</h5>
-                                            <p className="small mb-0">{`Ogni ${plant?.defaultWateringIntervalDays || 7} giorni`}</p>
-                                        </Card.Body>
-                                    </Card>
-                                </Col>
-                                <Col>
-                                    <Card className="d-flex border-0 shadow-sm hover-shadow transition">
-                                        <Card.Body className="p-4 text-center">
-                                            <Thermometer size={32} className="text-success mb-3" />
-                                            <h5 className="fw-bold mb-2">Temperatura</h5>
-                                            <p className="small mb-0">{`Tra ${plant?.temperatureRequirements?.lowerEndpoint || 15} e ${plant?.temperatureRequirements?.upperEndpoint || 30} °C`}</p>
-                                        </Card.Body>
-                                    </Card>
-                                </Col>
-                                <Col>
-                                    <Card className="d-flex border-0 shadow-sm hover-shadow transition">
-                                        <Card.Body className="p-4 text-center">
-                                            <Box size={32} className="text-success mb-3" />
-                                            <h5 className="fw-bold mb-2">Terreno</h5>
-                                            <p className="small mb-0">{plant?.soilType || "Non specificato"}</p>
-                                        </Card.Body>
-                                    </Card>
-                                </Col>
-                                <Col>
-                                    <Card className="d-flex border-0 shadow-sm hover-shadow transition">
-                                        <Card.Body className="p-4 text-center">
-                                            <Sunset size={32} className="text-success mb-3" />
-                                            <h5 className="fw-bold mb-2">Luce</h5>
-                                            <p className="small mb-0">{plant?.sunlightRequirements || "Non specificato"}</p>
-                                        </Card.Body>
-                                    </Card>
-                                </Col>
-                                <Col>
-                                    <Card className="d-flex border-0 shadow-sm hover-shadow transition">
-                                        <Card.Body className="p-4 text-center">
-                                            <Leaf size={32} className="text-success mb-3" />
-                                            <h5 className="fw-bold mb-2">Controlli</h5>
-                                            <p className="small mb-0">{plant?.pestControlMethods || "Non specificato"}</p>
-                                        </Card.Body>
-                                    </Card>
-                                </Col>
-                                <Col>
-                                    <Card className="d-flex border-0 shadow-sm hover-shadow transition">
-                                        <Card.Body className="p-4 text-center">
-                                            <Ruler size={32} className="text-success mb-3" />
-                                            <h5 className="fw-bold mb-2">Altezza</h5>
-                                            <p className="small mb-0">{plant?.height?.lowerEndpoint ? `${plant?.height.lowerEndpoint} - ${plant?.height.upperEndpoint} cm` : "Non disponibile"}</p>
-                                        </Card.Body>
-                                    </Card>
-                                </Col>
-                            </Row>
-                        </Container>
-                    </>
-                )}
-            </Container>
+                    <WaveDivider/>
+
+                    <Container className="mt-5 ">
+                        <h3 className="fw-bold text-success mb-4 d-flex align-items-center gap-2">
+                            <Leaf size={26} />
+                            Cura della pianta
+                        </h3>
+                        <Row xs={1} md={2} className="g-4">
+                            <Col>
+                                <Card className="h-100 border-0 shadow-sm rounded-3">
+                                    <Card.Body className="p-4 text-center d-flex flex-column align-items-center justify-content-center">
+                                        <div className="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle p-3 mb-3">
+                                            <Leaf size={28} className="text-success" />
+                                        </div>
+                                        <h5 className="fw-bold mb-2">Controlli</h5>
+                                        <p className="text-muted small mb-0">{plant?.pestControlMethods || "Non specificato"}</p>
+                                    </Card.Body>
+                                </Card>
+                            </Col>
+                            <Col>
+                                <Card className="h-100 border-0 shadow-sm rounded-3">
+                                    <Card.Body className="p-4 text-center d-flex flex-column align-items-center justify-content-center">
+                                        <div className="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle p-3 mb-3">
+                                            <Droplets size={28} className="text-success" />
+                                        </div>
+                                        <h5 className="fw-bold mb-2">Irrigazione</h5>
+                                        <p className="text-muted small mb-0">{`Ogni ${plant?.defaultWateringIntervalDays || 7} giorni`}</p>
+                                    </Card.Body>
+                                </Card>
+                            </Col>
+                        </Row>
+                    </Container>
+
+                    <Container className="py-5 mt-4">
+                        <h3 className="fw-bold text-success mb-4 d-flex align-items-center gap-2">
+                            <CalendarDays size={26} />
+                            Periodi
+                        </h3>
+                        <div className="main-timeline">
+                            <div className="timeline left">
+                                <Card className="border-0 shadow-sm rounded-3 overflow-hidden">
+                                    <div className="bg-success bg-opacity-10 px-4 py-2 d-flex justify-content-between align-items-center border-bottom border-success border-opacity-25">
+                                        <span className="text-success fw-semibold small text-uppercase">Fase 1</span>
+                                        <Badge bg="success" pill>Semina</Badge>
+                                    </div>
+                                    <Card.Body className="p-4 text-center">
+                                        <div className="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle p-3 mb-3">
+                                            <CalendarDays size={28} className="text-success" />
+                                        </div>
+                                        <h5 className="fw-bold mb-2">Periodo di semina</h5>
+                                        <p className="text-muted small mb-3">Momento ideale per piantare i semi nel terreno.</p>
+                                        <Badge bg="light" text="dark" className="border px-3 py-2 fs-6 fw-normal">
+                                            {plant?.sowingPeriod?.lowerEndpoint && plant?.sowingPeriod?.upperEndpoint
+                                                ? `Da ${plant.sowingPeriod.lowerEndpoint} a ${plant.sowingPeriod.upperEndpoint}`
+                                                : "Non specificato"}
+                                        </Badge>
+                                    </Card.Body>
+                                </Card>
+                            </div>
+                            <div className="timeline right">
+                                <Card className="border-0 shadow-sm rounded-3 overflow-hidden">
+                                    <div className="bg-success bg-opacity-10 px-4 py-2 d-flex justify-content-between align-items-center border-bottom border-success border-opacity-25">
+                                        <span className="text-success fw-semibold small text-uppercase">Fase 2</span>
+                                        <Badge bg="success" pill>Fioritura</Badge>
+                                    </div>
+                                    <Card.Body className="p-4 text-center">
+                                        <div className="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle p-3 mb-3">
+                                            <Flower2 size={28} className="text-success" />
+                                        </div>
+                                        <h5 className="fw-bold mb-2">Periodo di fioritura</h5>
+                                        <p className="text-muted small mb-3">Fase in cui la pianta sviluppa i fiori.</p>
+                                        <Badge bg="light" text="dark" className="border px-3 py-2 fs-6 fw-normal">
+                                            {plant?.floweringPeriod?.lowerEndpoint && plant?.floweringPeriod?.upperEndpoint
+                                                ? `Da ${plant.floweringPeriod.lowerEndpoint} a ${plant.floweringPeriod.upperEndpoint}`
+                                                : "Non specificato"}
+                                        </Badge>
+                                    </Card.Body>
+                                </Card>
+                            </div>
+                            <div className="timeline left">
+                                <Card className="border-0 shadow-sm rounded-3 overflow-hidden">
+                                    <div className="bg-success bg-opacity-10 px-4 py-2 d-flex justify-content-between align-items-center border-bottom border-success border-opacity-25">
+                                        <span className="text-success fw-semibold small text-uppercase">Fase 3</span>
+                                        <Badge bg="success" pill>Raccolta</Badge>
+                                    </div>
+                                    <Card.Body className="p-4 text-center">
+                                        <div className="d-inline-flex align-items-center justify-content-center bg-success bg-opacity-10 rounded-circle p-3 mb-3">
+                                            <Apple size={28} className="text-success" />
+                                        </div>
+                                        <h5 className="fw-bold mb-2">Periodo dei frutti</h5>
+                                        <p className="text-muted small mb-3">Periodo di maturazione e raccolta dei frutti.</p>
+                                        <Badge bg="light" text="dark" className="border px-3 py-2 fs-6 fw-normal">
+                                            {plant?.fruitPeriod?.lowerEndpoint && plant?.fruitPeriod?.upperEndpoint
+                                                ? `Da ${plant.fruitPeriod.lowerEndpoint} a ${plant.fruitPeriod.upperEndpoint}`
+                                                : "Non specificato"}
+                                        </Badge>
+                                    </Card.Body>
+                                </Card>
+                            </div>
+                        </div>
+                    </Container>
+                </>
+            )}
         </>
     );
 }
