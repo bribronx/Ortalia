@@ -1,17 +1,21 @@
 import {request} from "./ClientApi.js";
 
 export async function login(email, password) {
-    return request('/user/login', {
+    const response = await request('/user/login', {
         method: 'POST',
         body: { email, password }
     });
+    
+    return response;
 }
 
 export async function register(username, email, password) {
-    return request('/user/register', {
+    const response = await request('/user/register', {
         method: 'POST',
         body: { username, email, password }
     });
+    
+    return response;
 }
 
 export async function logout() {

@@ -1,36 +1,80 @@
 import { useParams, useNavigate } from "react-router";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { getPlantById } from "../api/PlantApi.js";
-import { Card, Container, Image, Button, Spinner, Row, Col, Alert, Badge, CardBody } from "react-bootstrap";
-import { ArrowLeft, Leaf, Droplets, LineDotTopVertical, Thermometer, Sunset, Ruler, Box, CalendarDays, Flower2, Apple } from "lucide-react";
+import { Card, Container, Image, Button, Spinner, Row, Col, Alert, Badge } from "react-bootstrap";
+import { ArrowLeft, Leaf, Droplets, LineDotTopVertical, Thermometer, Sunset, Ruler, Box, CalendarDays, Flower2, Apple, Trash2, Plus } from "lucide-react";
 import WaveDivider from "../components/WaveDivider.jsx";
+import { addUserPlant, getUserPlantById, deleteUserPlant } from "../api/UserPlantApi.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 export default function PlantsDetail() {
     const { id } = useParams();
     const [plant, setPlant] = useState(null);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [actionLoading, setActionLoading] = useState(false);
+    const [isInGarden, setIsInGarden] = useState(false);
     const navigate = useNavigate();
+    const { user } = useAuth();
 
+    // Carica la pianta (una volta per id)
     useEffect(() => {
+        let cancelled = false;
         async function fetchPlant() {
             setLoading(true);
             try {
                 const response = await getPlantById(id);
-                if (response) {
-                    console.log('Plant data received:', response);
-                    setPlant(response);
-                }
-            }
-            catch (err) {
-                setError(err.message);
+                if (!cancelled && response) setPlant(response);
+            } catch (err) {
+                if (!cancelled) setError(err.message);
             } finally {
-                setLoading(false);
+                if (!cancelled) setLoading(false);
             }
         }
         fetchPlant();
+        return () => { cancelled = true; };
     }, [id]);
 
+    // Controlla ownership: riparte quando l'utente viene caricato
+    useEffect(() => {
+        if (!user) {
+            setIsInGarden(false);
+            return;
+        }
+        let cancelled = false;
+        getUserPlantById(id)
+            .then(() => { if (!cancelled) setIsInGarden(true); })
+            .catch(() => { if (!cancelled) setIsInGarden(false); });
+        return () => { cancelled = true; };
+    }, [id, user]);
+
+    async function handleAddUserPlant() {
+        if (!plant || actionLoading) return;
+        setActionLoading(true);
+        setError(null);
+        try {
+            await addUserPlant(plant.id);
+            setIsInGarden(true);
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setActionLoading(false);
+        }
+    }
+
+    async function handleRemoveUserPlant() {
+        if (!plant || actionLoading) return;
+        setActionLoading(true);
+        setError(null);
+        try {
+            await deleteUserPlant(plant.id);
+            setIsInGarden(false);
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setActionLoading(false);
+        }
+    }
 
     return (
         <>
@@ -97,6 +141,34 @@ export default function PlantsDetail() {
                                                 <strong>Habitat:</strong> {plant?.habitat || "Non disponibile"}
                                             </span>
                                         </div>
+                                        <div className="d-grid mt-4">
+                                            {actionLoading ? (
+                                                <Button variant="outline-secondary" size="lg" disabled className="d-flex align-items-center justify-content-center gap-2">
+                                                    <Spinner as="span" animation="border" size="sm" role="status" aria-hidden="true" />
+                                                    {isInGarden != null ? "Rimozione in corso..." : "Aggiunta in corso..."}
+                                                </Button>
+                                            ) : isInGarden ? (
+                                                <Button
+                                                    variant="outline-danger"
+                                                    size="lg"
+                                                    className="shadow-sm d-flex align-items-center justify-content-center gap-2"
+                                                    onClick={handleRemoveUserPlant}
+                                                >
+                                                    <Trash2 size={18} />
+                                                    Rimuovi dal mio orto
+                                                </Button>
+                                            ) : (
+                                                <Button
+                                                    variant="success"
+                                                    size="lg"
+                                                    className="shadow-lg d-flex align-items-center justify-content-center gap-2"
+                                                    onClick={handleAddUserPlant}
+                                                >
+                                                    <Plus size={18} />
+                                                    Aggiungi al mio orto
+                                                </Button>
+                                            )}
+                                        </div>
                                     </div>
                                 </Col>
                             </Row>
@@ -157,7 +229,7 @@ export default function PlantsDetail() {
                         </Row>
                     </Container>
 
-                    <WaveDivider/>
+                    <WaveDivider />
 
                     <Container className="mt-5 ">
                         <h3 className="fw-bold text-success mb-4 d-flex align-items-center gap-2">
@@ -210,7 +282,7 @@ export default function PlantsDetail() {
                                         <p className="text-muted small mb-3">Momento ideale per piantare i semi nel terreno.</p>
                                         <Badge bg="light" text="dark" className="border px-3 py-2 fs-6 fw-normal">
                                             {plant?.sowingPeriod?.lowerEndpoint && plant?.sowingPeriod?.upperEndpoint
-                                                ? `Da ${plant.sowingPeriod.lowerEndpoint} a ${plant.sowingPeriod.upperEndpoint}`
+                                                ? `Da ${new Date(plant.sowingPeriod.lowerEndpoint).toLocaleDateString("it-IT")} a ${new Date(plant.sowingPeriod.upperEndpoint).toLocaleDateString("it-IT")}`
                                                 : "Non specificato"}
                                         </Badge>
                                     </Card.Body>
@@ -230,7 +302,7 @@ export default function PlantsDetail() {
                                         <p className="text-muted small mb-3">Fase in cui la pianta sviluppa i fiori.</p>
                                         <Badge bg="light" text="dark" className="border px-3 py-2 fs-6 fw-normal">
                                             {plant?.floweringPeriod?.lowerEndpoint && plant?.floweringPeriod?.upperEndpoint
-                                                ? `Da ${plant.floweringPeriod.lowerEndpoint} a ${plant.floweringPeriod.upperEndpoint}`
+                                                ? `Da ${new Date(plant.floweringPeriod.lowerEndpoint).toLocaleDateString("it-IT")} a ${new Date(plant.floweringPeriod.upperEndpoint).toLocaleDateString("it-IT")}`
                                                 : "Non specificato"}
                                         </Badge>
                                     </Card.Body>
@@ -250,7 +322,7 @@ export default function PlantsDetail() {
                                         <p className="text-muted small mb-3">Periodo di maturazione e raccolta dei frutti.</p>
                                         <Badge bg="light" text="dark" className="border px-3 py-2 fs-6 fw-normal">
                                             {plant?.fruitPeriod?.lowerEndpoint && plant?.fruitPeriod?.upperEndpoint
-                                                ? `Da ${plant.fruitPeriod.lowerEndpoint} a ${plant.fruitPeriod.upperEndpoint}`
+                                                ? `Da ${new Date(plant.fruitPeriod.lowerEndpoint).toLocaleDateString("it-IT")} a ${new Date(plant.fruitPeriod.upperEndpoint).toLocaleDateString("it-IT")}`
                                                 : "Non specificato"}
                                         </Badge>
                                     </Card.Body>

@@ -43,4 +43,9 @@ public class UserPlant {
         return lastWateredAt.plusDays(getEffectiveWateringIntervalDays());
     }
 
+    @Transient
+    public boolean isNeedsWatering() {
+        return !getNextWateringDate().isAfter(LocalDate.now());
+    }
+
 }

@@ -6,30 +6,38 @@ export async function request(endpoint, options = {}) {
     const config = {
         method,
         headers: {
-            'Content-Type': 'application/json',
+            ...(body !== undefined && { 'Content-Type': 'application/json' }),
             ...headers,
         },
         credentials: 'include',
     };
 
-    if (body) {
+    if (body !== undefined) {
         config.body = JSON.stringify(body);
     }
-    
+
     const response = await fetch(`${url}${endpoint}`, config);
-    if (!response.ok) {
-        let errorMessage = `Errore ${response.status}: ${response.statusText}`;
+
+
+    const text = await response.text();
+    let data = null;
+    if (text) {
         try {
-            const errorData = await response.json();
-            errorMessage = errorData.message || errorData.error || errorMessage;
+            data = JSON.parse(text);
         } catch {
-            const errorText = await response.text();
-            if (errorText) {
-                errorMessage = errorText;
-            }
+            data = text;
         }
-        throw new Error(errorMessage);
     }
-    if (response.status === 204) return null;
-    return response.json();
+
+    if (!response.ok) {
+        const message =
+            (data && typeof data === 'object' && (data.message || data.error)) ||
+            (typeof data === 'string' && data) ||
+            `Errore ${response.status}: ${response.statusText}`;
+        const error = new Error(message);
+        error.status = response.status;
+        throw error;
+    }
+
+    return data;
 }
