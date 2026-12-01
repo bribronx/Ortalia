@@ -1,4 +1,4 @@
-const url = 'http://localhost:8080/api';
+const url = '/api';
 
 export async function request(endpoint, options = {}) {
     const { method = 'GET', body, headers = {} } = options;

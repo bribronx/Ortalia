@@ -7,6 +7,8 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
+import org.springframework.beans.factory.annotation.Value;
 import ortalia.backend.dto.UserDto.LoginRequest;
 import ortalia.backend.dto.UserDto.UserResponse;
 import ortalia.backend.dto.UserDto.RegisterRequest;
@@ -25,14 +27,20 @@ public class UserController {
     @Autowired
     JwtService jwtService;
 
+    @Value("${jwt.expiration}")
+    private long jwtExpiration;
+
+    @Value("${app.cookie.secure}")
+    private boolean cookieSecure;
+
     public UserController(UserService userService) {
         this.userService = userService;
     }
 
-    private ResponseCookie createJwtCookie(String token, Duration duration){
+    private ResponseCookie createJwtCookie(String token, Duration duration) {
         return ResponseCookie.from("jwt", token)
                 .httpOnly(true)
-                .secure(false)
+                .secure(cookieSecure)
                 .path("/")
                 .maxAge(duration)
                 .sameSite("Lax")
@@ -40,27 +48,27 @@ public class UserController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<UserResponse> register(@RequestBody RegisterRequest request){
-        User user = userService.register(request.username(),request.password(),request.email());
+    public ResponseEntity<UserResponse> register(@RequestBody RegisterRequest request) {
+        User user = userService.register(request.username(), request.password(), request.email());
         String jwt = jwtService.generateToken(user.getEmail());
-        ResponseCookie cookie = createJwtCookie(jwt, Duration.ofDays(1));
+        ResponseCookie cookie = createJwtCookie(jwt, Duration.ofMillis(jwtExpiration));
 
         return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie.toString())
                 .body(new UserResponse(user.getUsername(), user.getEmail()));
     }
 
     @PostMapping("/login")
-    public ResponseEntity<UserResponse> login(@RequestBody LoginRequest request){
+    public ResponseEntity<UserResponse> login(@RequestBody LoginRequest request) {
         User user = userService.login(request.email(), request.password());
         String jwt = jwtService.generateToken(user.getEmail());
-        ResponseCookie cookie = createJwtCookie(jwt, Duration.ofDays(1));
+        ResponseCookie cookie = createJwtCookie(jwt, Duration.ofMillis(jwtExpiration));
 
         return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie.toString())
                 .body(new UserResponse(user.getUsername(), user.getEmail()));
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<Void> logout(){
+    public ResponseEntity<Void> logout() {
         ResponseCookie cookie = createJwtCookie("", Duration.ZERO);
         return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie.toString())
                 .build();
