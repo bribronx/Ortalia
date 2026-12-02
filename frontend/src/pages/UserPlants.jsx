@@ -92,7 +92,7 @@ export default function UserPlants() {
                                 item={item}
                                 watering={actionLoadingId === item.plant?.id}
                                 onWater={handleWater}
-                                onOpen={(plantId) => navigate(`/plants/${plantId}`)}
+                                onOpen={(plantId) => navigate(`/my-plants/${plantId}`)}
                             />
                         </Col>
                     ))}

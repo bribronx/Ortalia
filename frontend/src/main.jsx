@@ -13,6 +13,7 @@ import UserPlants from "./pages/UserPlants.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AppLayout from "./components/AppLayout.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
+import UserPlantsDetail from './pages/UserPlantsDetail.jsx';
 
 const router = createBrowserRouter([
     {
@@ -48,6 +49,10 @@ const router = createBrowserRouter([
                     {
                         path: "/my-plants",
                         element: <UserPlants />,
+                    },
+                    {
+                        path: "/my-plants/:plantId",
+                        element: <UserPlantsDetail/>
                     },
                     {
                         path: "/plants/:id",

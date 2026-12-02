@@ -1,4 +1,4 @@
-import { Container, Row, Col, Card } from "react-bootstrap";
+import { Container, Row, Col, Spinner } from "react-bootstrap";
 import { Sprout } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getAllPlants } from "../api/PlantApi.js";
@@ -42,7 +42,10 @@ export default function Plants() {
             </Row>
 
             {loading ? (
-                <p className="text-muted">Caricamento piante in corso...</p>
+                <div className="text-center py-5">
+                    <Spinner animation="border" variant="success" />
+                    <p className="text-muted mt-2">Caricamento delle piante in corso...</p>
+                </div>
             ) : error ? (
                 <div className="alert alert-danger">{error}</div>
             ) : plants.length > 0 ? (

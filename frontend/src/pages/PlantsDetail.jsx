@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from "react-router";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { getPlantById } from "../api/PlantApi.js";
 import { Card, Container, Image, Button, Spinner, Row, Col, Alert, Badge } from "react-bootstrap";
 import { ArrowLeft, Leaf, Droplets, LineDotTopVertical, Thermometer, Sunset, Ruler, Box, CalendarDays, Flower2, Apple, Trash2, Plus } from "lucide-react";
@@ -90,10 +90,10 @@ export default function PlantsDetail() {
             </Container>
 
             {loading && (
-                <>
-                    <Spinner animation="border" variant="primary" className="mb-4 mx-auto" />
-                    <p className="text-muted text-center">Caricamento pianta...</p>
-                </>
+                <div className="text-center py-5">
+                    <Spinner animation="border" variant="success" />
+                    <p className="text-muted mt-2">Caricamento pianta...</p>
+                </div>
             )}
 
             {error && (
