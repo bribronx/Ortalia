@@ -27,3 +27,10 @@ export async function logout() {
 export async function me() {
     return request('/user/me');
 }
+
+export async function updateProfile(username, email, password) {
+    return request('/user/me', {
+        method: 'PUT',
+        body: { username, email, password: password || null }
+    });
+}

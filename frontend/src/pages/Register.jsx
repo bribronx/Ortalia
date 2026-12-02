@@ -7,21 +7,13 @@ import { NavLink, useNavigate } from "react-router";
 export default function Register() {
     const navigate = useNavigate();
 
-    const [formData, setFormData] = useState({
-        username: '',
-        email: '',
-        password: ''
-    });
+    const [username, setUsername] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(false);
-
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData((prev) => ({ ...prev, [name]: value }));
-        setError(null);
-    }
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -30,7 +22,7 @@ export default function Register() {
 
         try {
             setLoading(true);
-            const response = await register(formData.username, formData.email, formData.password);
+            const response = await register(username, email, password);
             console.log('Registration successful:', response);
             setSuccess(true);
             setTimeout(() => {
@@ -76,9 +68,8 @@ export default function Register() {
                                         <Form.Control
                                             type="text"
                                             placeholder="Nome utente"
-                                            value={formData.username}
-                                            onChange={handleChange}
-                                            name="username"
+                                            value={username}
+                                            onChange={(e) => setUsername(e.target.value)}
                                             required
                                         />
                                     </Form.Group>
@@ -88,9 +79,8 @@ export default function Register() {
                                         <Form.Control
                                             type="email"
                                             placeholder="Email"
-                                            value={formData.email}
-                                            onChange={handleChange}
-                                            name="email"
+                                            value={email}
+                                            onChange={(e) => setEmail(e.target.value)}
                                             required
                                         />
                                     </Form.Group>
@@ -100,9 +90,8 @@ export default function Register() {
                                         <Form.Control
                                             type="password"
                                             placeholder="••••••••"
-                                            value={formData.password}
-                                            onChange={handleChange}
-                                            name="password"
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
                                             required
                                         />
                                     </Form.Group>

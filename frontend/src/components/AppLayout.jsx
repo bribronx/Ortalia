@@ -1,4 +1,4 @@
-import { Outlet, NavLink } from "react-router";
+import { Outlet, NavLink, useNavigate } from "react-router";
 import { useAuth } from "../context/AuthContext";
 import AppNavbar from "./Navbar";
 import { Button } from "react-bootstrap";
@@ -12,6 +12,7 @@ const NAV_ITEMS = [
 
 export default function AppLayout() {
     const { handleLogout } = useAuth();
+    const navigate = useNavigate();
     
     return (
         <div className="min-vh-100 d-flex flex-column">
@@ -23,6 +24,7 @@ export default function AppLayout() {
                             variant="outline-success"
                             size="sm"
                             className="d-flex align-items-center gap-1 hover-icon-black"
+                            onClick={() => navigate("/profile")}
                         >
                             <User size={18} className="user-svg" />
                             <span>Profilo</span>

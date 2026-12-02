@@ -7,28 +7,21 @@ import {useAuth} from "../context/AuthContext.jsx";
 
 export default function Login() {
     const navigate = useNavigate();
-    const [formData, setFormData] = useState({
-        email: '',
-        password: ''
-    });
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(false);
     const { setUser } = useAuth();
 
-    const handleChange = (e) => {
-        const { name, value } = e.target
-        setFormData((prev) => ({ ...prev, [name]: value }));
-        setError(null);
-    }
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError(null);
         setSuccess(false);
         try {
             setLoading(true);
-            const response = await login(formData.email, formData.password);
+            const response = await login(email, password);
             setUser(response);
             setSuccess(true);
             setTimeout(() => {
@@ -73,9 +66,8 @@ export default function Login() {
                                         <Form.Control
                                             type="email"
                                             placeholder="Email"
-                                            value={formData.email}
-                                            onChange={handleChange}
-                                            name="email"
+                                            value={email}
+                                            onChange={(e) => setEmail(e.target.value)}
                                             required
                                         />
                                     </Form.Group>
@@ -85,9 +77,8 @@ export default function Login() {
                                         <Form.Control
                                             type="password"
                                             placeholder="••••••••"
-                                            value={formData.password}
-                                            onChange={handleChange}
-                                            name="password"
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
                                             required
                                         />
                                     </Form.Group>

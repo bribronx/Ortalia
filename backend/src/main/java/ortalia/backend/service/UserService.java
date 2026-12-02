@@ -3,8 +3,10 @@ package ortalia.backend.service;
 import ortalia.backend.model.User;
 import ortalia.backend.repository.UserRepository;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class UserService {
@@ -44,21 +46,26 @@ public class UserService {
     }
 
     public User updateUser(Long id, String username, String password, String email) {
-        if (username == null || username.isBlank() || password == null || password.isBlank() || email == null
-                || email.isBlank()) {
-            throw new RuntimeException("Fields cannot be empty");
+        if (username == null || username.isBlank() || email == null || email.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Nome utente ed email sono obbligatori");
         }
 
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Utente non trovato"));
 
         if (userRepository.findByUsername(username).isPresent()) {
             throw new RuntimeException("Username already exists");
         }
 
+        if (userRepository.findByEmail(email).isPresent()) {
+            throw new RuntimeException("Email already exists");
+        }
+
         user.setUsername(username);
-        user.setPassword(passwordEncoder.encode(password));
         user.setEmail(email);
+        if (password != null && !password.isBlank()) {
+            user.setPassword(passwordEncoder.encode(password));
+        }
         return userRepository.save(user);
     }
 

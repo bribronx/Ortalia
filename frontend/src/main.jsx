@@ -14,6 +14,7 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AppLayout from "./components/AppLayout.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import UserPlantsDetail from './pages/UserPlantsDetail.jsx';
+import Profile from './pages/Profile.jsx';
 
 const router = createBrowserRouter([
     {
@@ -41,6 +42,10 @@ const router = createBrowserRouter([
                     {
                         path: "/home",
                         element: <Home />,
+                    },
+                    {
+                        path: "/profile",
+                        element: <Profile/>
                     },
                     {
                         path: "/piante",

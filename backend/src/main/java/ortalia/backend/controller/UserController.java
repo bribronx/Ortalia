@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Value;
 import ortalia.backend.dto.UserDto.LoginRequest;
 import ortalia.backend.dto.UserDto.UserResponse;
 import ortalia.backend.dto.UserDto.RegisterRequest;
+import ortalia.backend.dto.UserDto.UpdateProfileRequest;
 import ortalia.backend.model.User;
 import ortalia.backend.service.JwtService;
 import ortalia.backend.service.UserService;
@@ -80,5 +81,25 @@ public class UserController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
         return ResponseEntity.ok(new UserResponse(user.getUsername(), user.getEmail()));
+    }
+
+    @PutMapping("/me")
+    public ResponseEntity<UserResponse> updateUser(
+            @AuthenticationPrincipal User user,
+            @RequestBody UpdateProfileRequest request) {
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        User updated = userService.updateUser(
+                user.getId(),
+                request.username(),
+                request.password(),
+                request.email()
+        );
+        String jwt = jwtService.generateToken(updated.getEmail());
+        ResponseCookie cookie = createJwtCookie(jwt, Duration.ofMillis(jwtExpiration));
+        return ResponseEntity.ok()
+                .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                .body(new UserResponse(updated.getUsername(), updated.getEmail()));
     }
 }

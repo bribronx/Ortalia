@@ -6,5 +6,7 @@ public class UserDto {
 
     public record LoginRequest(String email, String password) {}
 
+    public record UpdateProfileRequest(String username, String email, String password) {}
+
     public record UserResponse(String username, String email) {}
 }
