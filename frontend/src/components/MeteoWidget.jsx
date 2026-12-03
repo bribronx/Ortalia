@@ -135,8 +135,8 @@ export default function MeteoWidget() {
                     role="button"
                     tabIndex={0}
                     aria-label="Cambia località"
-                    className="d-flex flex-column text-center justify-content-center align-items-center bg-success-subtle rounded-5 p-4"
-                    style={{ maxWidth: "300px", cursor: "pointer" }}
+                    className="d-flex flex-column text-center justify-content-center align-items-center bg-success-subtle rounded-5 p-3"
+                    style={{ cursor: "pointer", maxWidth: "100%", width: "100%" }}
                 >
                     {loading && <Spinner animation="border" />}
 
@@ -149,14 +149,14 @@ export default function MeteoWidget() {
 
                     {weather && !loading && !error && (
                         <>
-                            <div className="d-flex justify-content-center align-items-center gap-3">
-                                <Icon size={64} />
-                                <Stack gap={0} className="w-auto">
+                            <div className="d-flex flex-column align-items-center gap-2">
+                                <Icon size={48} />
+                                <Stack gap={1} className="w-auto">
                                     <div className="display-5 lh-1">{weather.max}°</div>
                                     <div className="display-5 lh-1 text-muted">{weather.min}°</div>
                                 </Stack>
                             </div>
-                            <div className="fw-semibold mt-3">{weather.label}</div>
+                            <div className="fw-semibold mt-2">{weather.label}</div>
                             <div className="text-muted small">Pioggia {Math.round(weather.prob)}%</div>
                             <ChangeHint text="Cambia località" />
                         </>
@@ -164,11 +164,11 @@ export default function MeteoWidget() {
                 </Card.Body>
             </Card>
 
-            <Modal show={showModal} onHide={() => setShowModal(false)} centered size="sm">
+            <Modal show={showModal} onHide={() => setShowModal(false)} centered className="d-md-block">
                 <Modal.Header closeButton>
-                    <Modal.Title className="fs-6 fw-semibold">Scegli località</Modal.Title>
+                    <Modal.Title className="fs-6 fw-semibold d-md-block">{weather ? "Cambia località" : "Scegli località"}</Modal.Title>
                 </Modal.Header>
-                <Modal.Body className="d-flex flex-column gap-3">
+                <Modal.Body className="d-flex flex-column gap-3 p-2 p-md-3">
                     <Button
                         variant="outline-success"
                         className="d-flex align-items-center justify-content-center gap-2"
@@ -206,7 +206,7 @@ export default function MeteoWidget() {
                                             lon: item.longitude,
                                         })
                                     }
-                                    className="py-2 px-3 small"
+                                    className="py-2 px-2 py-sm-3 px-sm-3 small"
                                 >
                                     <span className="fw-semibold">{item.name}</span>
                                     {(item.admin1 || item.country) && (

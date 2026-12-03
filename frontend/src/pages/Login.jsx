@@ -4,6 +4,7 @@ import {useState} from "react";
 import {useNavigate, NavLink} from "react-router";
 import {Button, Card, Col, Container, Form, Row, Alert, Spinner} from "react-bootstrap";
 import {useAuth} from "../context/AuthContext.jsx";
+import { ArrowLeft } from 'lucide-react';
 
 export default function Login() {
     const navigate = useNavigate();
@@ -37,6 +38,14 @@ export default function Login() {
     return (
         <div className="min-vh-100 d-flex align-items-center justify-content-center background-gradient">
             <Container>
+                <Button
+                    variant="link"
+                    className="text-decoration-none text-success fw-semibold px-0 mb-3 d-inline-flex align-items-center gap-2"
+                    onClick={() => navigate('/')}
+                >
+                    <ArrowLeft size={18} />
+                    Torna indietro
+                </Button>
                 <Row className="justify-content-center">
                     <Col md={5} className={"mx-auto"}>
                         <Card className="shadow rounded-5">

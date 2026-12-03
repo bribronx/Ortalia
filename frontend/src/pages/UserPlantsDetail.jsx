@@ -152,6 +152,12 @@ export default function UserPlantsDetail() {
                                                 <strong>Habitat:</strong> {plant?.habitat || "Non disponibile"}
                                             </span>
                                         </div>
+                                        <div className="d-grid mt-4">
+                                            <Button variant="outline-secondary" size="lg" className="d-flex align-items-center justify-content-center gap-2" 
+                                            onClick={() => navigate(`/plants/${plantId}`)}>
+                                                Dettagli pianta
+                                            </Button>
+                                        </div>
                                     </div>
                                 </Col>
                             </Row>

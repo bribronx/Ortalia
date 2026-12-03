@@ -3,6 +3,7 @@ import {register} from '../api/AuthApi';
 import { Container, Row, Col, Card, Form, Button, Alert, Spinner } from "react-bootstrap";
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router";
+import { ArrowLeft } from 'lucide-react';
 
 export default function Register() {
     const navigate = useNavigate();
@@ -39,6 +40,14 @@ export default function Register() {
     return (
         <div className={"min-vh-100 d-flex align-items-center justify-content-center background-gradient"}>
             <Container>
+                <Button
+                    variant="link"
+                    className="text-decoration-none text-success fw-semibold px-0 mb-3 d-inline-flex align-items-center gap-2"
+                    onClick={() => navigate('/')}
+                >
+                    <ArrowLeft size={18} />
+                    Torna indietro
+                </Button>
                 <Row className={"justify-content-center"}>
                     <Col md={6} className="mx-auto">
                         <Card className="shadow rounded-5">

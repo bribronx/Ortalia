@@ -105,7 +105,7 @@ function LandingPage() {
                   }}
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ amount: 0.6 }}
+                  viewport={{ once: true, amount: 0.6 }}
                   transition={{ duration: 1, ease: "easeOut" }}
                 >
                   <Image src={gardenImage} alt="Garden" className="rounded mb-3" fluid />
@@ -122,7 +122,7 @@ function LandingPage() {
                   }}
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ amount: 0.6 }}
+                  viewport={{ once: true, amount: 0.6 }}
                   transition={{ duration: 1, ease: "easeOut" }}
                 >
                   <Card className={"h-auto w-auto p-3 border-0 bg-transparent"}>
